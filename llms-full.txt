@@ -5,7 +5,7 @@ Kế thừa trực tiếp từ các trường phái học thuật kinh điển:
 1. Kinh Dịch Lục Hào Dự Đoán Học (Trường phái Chu Thần Bân Dịch Bốc)
 2. Tử Vi Đẩu Số Bắc Phái Phi Tinh (Trường phái Lương Nhược Du - Lương Phái)
 3. Hoa Sơn Bát Tự (Toàn Chân Phái - Đại sư Chu Thần Bân)
-4. Phong Thủy Huyền Không Phi Tinh (Kinh điển Thẩm Thị Huyền Không Học - Thẩm Trúc Nhưng)
+4. Phong Thủy Huyền Không Phi Tinh (Dương Công Huyền Không Ái Tinh · Cửu Tinh Tử Bạch)
 5. SIM Phong Thủy Bát Tự Dụng Thần (Ứng dụng phối quẻ Dịch Bốc Chu Thần Bân)
 
 ---
@@ -91,11 +91,11 @@ Hoa Sơn Bát Tự là hệ thống mệnh lý Tứ Trụ chân truyền của �
 
 ---
 
-## PHẦN 4: PHONG THỦY HUYỀN KHÔNG PHI TINH (https://luchao.io.vn/hkpt) - THẨM THỊ HUYỀN KHÔNG HỌC
+## PHẦN 4: PHONG THỦY HUYỀN KHÔNG PHI TINH (https://luchao.io.vn/hkpt) - DƯƠNG CÔNG HUYỀN KHÔNG ÁI TINH
 
-### 4.1. Giới thiệu Thẩm Thị Huyền Không Học & Vận 9 (Thẩm Trúc Nhưng)
-Huyền Không Phi Tinh là trường phái phong thủy lý khí đỉnh cao, kế thừa tác phẩm kinh điển *Thẩm Thị Huyền Không Học* của Đại sư Thẩm Trúc Nhưng, kết hợp chặt chẽ giữa Thời gian (Tam Nguyên Cửu Vận), Không gian (24 Sơn Hướng) và Địa hình môi trường thực tế (Loan Đầu).
-- Giai đoạn hiện tại là **Hạ Nguyên Vận 9 (2024 - 2043)**, do sao **Cửu Tử Hỏa Tinh** quản vận.
+### 4.1. Giới thiệu Dương Công Huyền Không Phong Thủy & Vận 9
+Phong thủy Dương Công Huyền Không Ái Tinh vận dụng hệ thống Cửu Tinh Tử Bạch, coi trọng Tam Nguyên Cửu Vận và luận đoán cát hung theo quy luật sinh – vượng – suy – tử trên 24 Sơn Hướng, kết hợp chặt chẽ giữa Lý Khí và hình thế Loan Đầu thực tế ("Loan đầu không có lý khí thì không chuẩn, lý khí không có loan đầu thì không nghiệm").
+- Giai đoạn hiện tại là **Hạ Nguyên Vận 9 (2024 - 2043)**, do sao **Cửu Tử Hữu Bật (Hỏa)** quản vận.
 - Vận Tinh cai quản: Số 9 nhập trung cung trong Vận 9. Chuẩn hóa phân định Chính Hướng (Hạ Quái) và Kiêm Hướng (Thế Quái) khi lệch trên 4 độ.
 
 ### 4.2. Cấu Trúc Tinh Bàn 24 Sơn Hướng
@@ -113,11 +113,11 @@ Huyền Không Phi Tinh là trường phái phong thủy lý khí đỉnh cao, k
   - Sơn Tinh (Sao tọa phía sau, chủ quản Nhân Đinh, sức khỏe, quý nhân).
   - Hướng Tinh (Sao hướng phía trước, chủ quản Tài Lộc, sự nghiệp, tiền tài).
 
-### 4.3. Các Đại Cục Phong Thủy Trong Vận 9
-1. **Vượng Sơn Vượng Hướng**: Sao Đương Vận (số 9) tới Tọa (Sơn), và sao Đương Vận tới Hướng. Chủ về "Đinh tài lưỡng đắc" (người khỏe mạnh, tài chính phát triển vượt bậc).
-2. **Song Tinh Đáo Hướng**: Cả Sơn tinh và Hướng tinh Đương Vận cùng đáo tụ tại Cung Hướng. Chủ về đại phát tài lộc nếu phía trước có Thủy và xa xa có Sơn.
-3. **Song Tinh Đáo Sơn**: Cả Sơn tinh và Hướng tinh cùng ngự tại Cung Tọa. Chủ về vượng nhân đinh nhưng cần khéo léo bố trí hình cục để tránh hao hụt tài chính.
-4. **Thượng Sơn Hạ Thủy**: Sao Sơn đáo Hướng, sao Hướng đáo Sơn. Nếu Loan đầu không tương hợp có thể gây tổn tài tổn đinh, cần dùng vật phẩm phong thủy hóa giải và dẫn khí.
+### 4.3. Các Đại Cục & Nguyên Tắc Sa – Thủy Đắc Vị
+1. **Vượng Sơn Vượng Hướng**: Sao Đương Vận tới Tọa (Sơn) và tới Hướng; đắc vị khi Tọa có Sa, Hướng có Thủy và ngoại cảnh Loan Đầu không phạm hình sát ("Đắc vị lấy cát luận, ngược lại lấy hung luận").
+2. **Song Tinh Đáo Hướng**: Cả Sơn tinh và Hướng tinh Đương Vận cùng tụ tại Cung Hướng ("đinh tài đồng hội, cát hung cùng đến"); cần **Thủy ngoài Sa** (trước có Thủy tụ, ngoài có Sa che chở).
+3. **Song Tinh Đáo Sơn / Đáo Tọa**: Cả Sơn tinh và Hướng tinh cùng ngự tại Cung Tọa; cần **Sa ngoài Thủy** (sau lưng có Sa vững chắc, ngoài Sa có Thủy bao bọc).
+4. **Thượng Sơn Hạ Thủy**: Sao Sơn đáo Hướng, sao Hướng đáo Tọa ("lên núi ắt phá tài, xuống nước ắt tổn đinh"); cần địa hình đảo nghịch (trước núi sau nước) hoặc thông quan hóa giải hợp lý để đinh – tài thông suốt.
 
 ### 4.4. Tra Cứu Thần Sát Sơn Hướng & Tổ Hợp Sao Sơn – Hướng
 - **Bảng Thần Sát Sơn Hướng (2004 – 2043)**: Tra nhanh 4 đại thần sát lưu niên cho Tọa Sơn và Hướng Sơn gồm **Tam Sát** (theo Tam Hợp Địa Chi), **Ngũ Hoàng** (theo Lưu Niên Phi Tinh), **Thái Tuế** (năm trùng Địa Chi sơn) và **Tuế Phá** (năm lục xung Địa Chi sơn), tô nổi bật năm khảo sát và các năm trùng từ 2 sát trở lên.

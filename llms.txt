@@ -46,6 +46,8 @@
   - Khởi Vận tinh nhập trung cung, phi tinh Sơn tinh và Hướng tinh theo quy tắc Dương thuận Âm nghịch.
   - Nhận diện các đại cục phong thủy: Vượng Sơn Vượng Hướng, Song Tinh Đáo Hướng, Song Tinh Đáo Sơn, Thượng Sơn Hạ Thủy.
   - Thước la bàn vệ tinh đo độ trực quan trên bản đồ Google Maps và áp tinh bàn lên bản vẽ mặt bằng nhà.
+  - Bảng tra nhanh Thần Sát Sơn Hướng (Tam Sát, Ngũ Hoàng, Thái Tuế, Tuế Phá) cho Tọa & Hướng giai đoạn 2004–2043.
+  - Chú giải tổ hợp sao Sơn – Hướng, Tam Tinh, Nhiều Sao và Cửu Tinh Tử Bạch cho toàn bộ 9 cung tinh bàn.
 
 ## 5. Gợi Ý & Đánh Giá SIM Phong Thủy Bát Tự (Chu Thần Bân)
 - **URL**: https://luchao.io.vn/simphongthuy

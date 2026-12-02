@@ -53,6 +53,7 @@
   let exportArea;
   let imageResultContainer;
   let finalImage;
+  let thanSatSection;
   let starCombinationsSection;
   
   let currentResult = null; // Store result for copy functionality
@@ -201,6 +202,7 @@
     exportArea = document.getElementById('exportArea');
     imageResultContainer = document.getElementById('imageResultContainer');
     finalImage = document.getElementById('finalImage');
+    thanSatSection = document.getElementById('thanSatSection');
     starCombinationsSection = document.getElementById('starCombinationsSection');
 
     if (starCombinationsSection) {
@@ -611,12 +613,88 @@
       infoHour.textContent = timeStr ? `${hourmap[currentHour] || '-'} (${timeStr})` : (hourmap[currentHour] || '-');
     }
 
-    // Render Star Combination Interpretations below the chart
+    // Render Quick Thần Sát Sơn Hướng Table & Star Combination Interpretations below the chart
+    renderThanSatTable(result, currentYear);
     comboUiState.expandedPalaces = {};
     renderStarCombinations(result);
 
     // Automatically update image snapshot for right-click copy & instant share sheet
     updateImageSnapshot();
+  }
+
+  function formatThanSatYears(years, surveyYear, multiSatSet) {
+    if (!years || !years.length) {
+      return '<span class="ts-empty">—</span>';
+    }
+    return years.map((y) => {
+      const isCurrent = surveyYear && y === surveyYear;
+      const isMulti = multiSatSet && multiSatSet.has(y);
+      const classes = ['ts-year'];
+      if (isMulti) classes.push('is-multi');
+      if (isCurrent) classes.push('is-current');
+      let titleAttr = '';
+      if (isCurrent && isMulti) {
+        titleAttr = ` title="Năm khảo sát ${y} · Trùng từ 2 thần sát trở lên"`;
+      } else if (isCurrent) {
+        titleAttr = ` title="Năm khảo sát ${y}"`;
+      } else if (isMulti) {
+        titleAttr = ` title="Năm ${y} trùng từ 2 thần sát trở lên"`;
+      }
+      return `<span class="${classes.join(' ')}"${titleAttr}>${y}</span>`;
+    }).join(', ');
+  }
+
+  function renderThanSatTable(result, surveyYear) {
+    if (!thanSatSection || !window.HKPTThanSat || !result) return;
+    const data = window.HKPTThanSat.analyzeThanSat(result, surveyYear);
+    if (!data) return;
+
+    thanSatSection.classList.remove('hidden');
+
+    const rowsHTML = data.rows.map((row) => {
+      const multiSet = new Set(row.multiSatYears || []);
+      const roleClass = row.role === 'HUONG' ? 'is-huong' : 'is-toa';
+      return `
+        <tr>
+          <td class="ts-mountain-cell">
+            <span class="ts-role-tag ${roleClass}">${escapeHtml(row.roleLabel)}</span>
+            <strong class="ts-mountain-name">${escapeHtml(row.mountainName)}</strong>
+          </td>
+          <td class="ts-years-cell">${formatThanSatYears(row.tamSat, data.surveyYear, multiSet)}</td>
+          <td class="ts-years-cell">${formatThanSatYears(row.nguHoang, data.surveyYear, multiSet)}</td>
+          <td class="ts-years-cell">${formatThanSatYears(row.thaiTue, data.surveyYear, multiSet)}</td>
+          <td class="ts-years-cell">${formatThanSatYears(row.tuePha, data.surveyYear, multiSet)}</td>
+        </tr>
+      `;
+    }).join('');
+
+    thanSatSection.innerHTML = `
+      <div class="ts-header">
+        <h2 class="ts-title">Thần sát sơn hướng</h2>
+        <span class="ts-range-badge">${escapeHtml(data.range.label)}</span>
+      </div>
+      <div class="ts-table-wrap">
+        <table class="ts-table">
+          <thead>
+            <tr>
+              <th>Sơn/<wbr>Hướng</th>
+              <th>Tam Sát</th>
+              <th>Ngũ Hoàng</th>
+              <th>Thái Tuế</th>
+              <th>Tuế phá</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHTML}
+          </tbody>
+        </table>
+      </div>
+      <div class="ts-legend">
+        ${data.surveyYear ? `<span class="ts-legend-item"><span class="ts-legend-pill">${escapeHtml(data.surveyYear)}</span> Năm khảo sát</span>` : ''}
+        <span class="ts-legend-item"><span class="ts-legend-multi">Đỏ đậm</span> Trùng ≥ 2 sát cùng năm</span>
+        <span class="ts-legend-item"><span class="ts-empty">—</span> Không trực phạm sơn</span>
+      </div>
+    `;
   }
 
   function escapeHtml(str) {

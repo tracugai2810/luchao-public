@@ -53,8 +53,15 @@
   let exportArea;
   let imageResultContainer;
   let finalImage;
+  let starCombinationsSection;
   
   let currentResult = null; // Store result for copy functionality
+  const comboUiState = {
+    activeTab: 'palaces',
+    filter: 'all',
+    showQuotes: false,
+    expandedPalaces: {}
+  };
 
   function formatDateTimeLocal(d) {
     const pad = n => String(n).padStart(2, '0');
@@ -194,6 +201,11 @@
     exportArea = document.getElementById('exportArea');
     imageResultContainer = document.getElementById('imageResultContainer');
     finalImage = document.getElementById('finalImage');
+    starCombinationsSection = document.getElementById('starCombinationsSection');
+
+    if (starCombinationsSection) {
+      starCombinationsSection.addEventListener('click', handleStarComboAction);
+    }
 
     // Set real-time survey date/time automatically
     setCurrentTime();
@@ -599,8 +611,289 @@
       infoHour.textContent = timeStr ? `${hourmap[currentHour] || '-'} (${timeStr})` : (hourmap[currentHour] || '-');
     }
 
+    // Render Star Combination Interpretations below the chart
+    comboUiState.expandedPalaces = {};
+    renderStarCombinations(result);
+
     // Automatically update image snapshot for right-click copy & instant share sheet
     updateImageSnapshot();
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function handleStarComboAction(e) {
+    const tabBtn = e.target.closest('[data-sc-tab]');
+    if (tabBtn) {
+      const nextTab = tabBtn.getAttribute('data-sc-tab');
+      if (nextTab && nextTab !== comboUiState.activeTab) {
+        comboUiState.activeTab = nextTab;
+        renderStarCombinations(currentResult);
+      }
+      return;
+    }
+
+    const filterBtn = e.target.closest('[data-sc-filter]');
+    if (filterBtn) {
+      const nextFilter = filterBtn.getAttribute('data-sc-filter');
+      if (nextFilter && nextFilter !== comboUiState.filter) {
+        comboUiState.filter = nextFilter;
+        renderStarCombinations(currentResult);
+      }
+      return;
+    }
+
+    const quotesToggle = e.target.closest('[data-sc-toggle-quotes]');
+    if (quotesToggle) {
+      comboUiState.showQuotes = !comboUiState.showQuotes;
+      if (!comboUiState.showQuotes) {
+        comboUiState.expandedPalaces = {};
+      }
+      renderStarCombinations(currentResult);
+      return;
+    }
+
+    const cardQuoteBtn = e.target.closest('[data-sc-card-quote]');
+    if (cardQuoteBtn) {
+      const palaceKey = cardQuoteBtn.getAttribute('data-sc-card-quote');
+      if (palaceKey) {
+        comboUiState.expandedPalaces[palaceKey] = !comboUiState.expandedPalaces[palaceKey];
+        renderStarCombinations(currentResult);
+      }
+    }
+  }
+
+  function renderQuotesList(quotes) {
+    if (!quotes || !quotes.length) return '';
+    return `
+      <div class="sc-quotes">
+        ${quotes.map(q => `<p class="sc-quote-item">${escapeHtml(q)}</p>`).join('')}
+      </div>
+    `;
+  }
+
+  function renderStarComboCard(item) {
+    const pair = item.pair;
+    const isHighlight = item.role === 'HUONG' || item.role === 'TOA';
+    const roleClass = item.role === 'HUONG' ? 'is-huong' : (item.role === 'TOA' ? 'is-toa' : '');
+    const polarityBorderClass = `is-polarity-${pair.polarity}`;
+
+    const palaceTitle = item.palace === 5
+      ? 'Trung Cung'
+      : `Cung ${escapeHtml(item.palaceName)} · ${escapeHtml(item.palaceDirection)}`;
+
+    const roleBadgeHTML = item.role === 'HUONG'
+      ? `<span class="sc-role-badge is-huong">🧭 ${escapeHtml(item.roleLabel)}${item.mountainLabel ? ` (${escapeHtml(item.mountainLabel)})` : ''}</span>`
+      : (item.role === 'TOA'
+        ? `<span class="sc-role-badge is-toa">⛰️ ${escapeHtml(item.roleLabel)}${item.mountainLabel ? ` (${escapeHtml(item.mountainLabel)})` : ''}</span>`
+        : '');
+
+    const sonShort = pair.sonStarInfo ? `${pair.sonStarInfo.shortName} (${pair.sonStarInfo.element})` : `Sao ${item.son}`;
+    const huongShort = pair.huongStarInfo ? `${pair.huongStarInfo.shortName} (${pair.huongStarInfo.element})` : `Sao ${item.huong}`;
+
+    const tripleHTML = item.triple ? `
+      <div class="sc-extra-box is-triple">
+        <div class="sc-extra-head">
+          <span class="sc-extra-title">✨ Tam Tinh ${escapeHtml(item.triple.code)} <span class="sc-extra-layers">(Sơn ${item.son} · Hướng ${item.huong} · Vận ${item.van})</span></span>
+          <span class="sc-polarity-pill ${item.triple.polarityClass}">${escapeHtml(item.triple.polarityLabel)}</span>
+        </div>
+        <p class="sc-extra-text">${escapeHtml(item.triple.summary)}</p>
+        ${(comboUiState.showQuotes || comboUiState.expandedPalaces[item.palace]) ? renderQuotesList(item.triple.quotes) : ''}
+      </div>
+    ` : '';
+
+    const multisHTML = (item.multis && item.multis.length) ? item.multis.map(m => `
+      <div class="sc-extra-box is-multi">
+        <div class="sc-extra-head">
+          <span class="sc-extra-title">⚡ Tổ Hợp Nhiều Sao ${escapeHtml(m.displayCode)} <span class="sc-extra-layers">(${escapeHtml(m.sources.join(' · '))})</span></span>
+          <span class="sc-polarity-pill ${m.polarityClass}">${escapeHtml(m.polarityLabel)}</span>
+        </div>
+        <p class="sc-extra-text">${escapeHtml(m.summary)}</p>
+        ${(comboUiState.showQuotes || comboUiState.expandedPalaces[item.palace]) ? renderQuotesList(m.quotes) : ''}
+      </div>
+    `).join('') : '';
+
+    const hasQuotes = (pair.quotes && pair.quotes.length > 0)
+      || (item.triple && item.triple.quotes && item.triple.quotes.length > 0)
+      || (item.multis && item.multis.some(m => m.quotes && m.quotes.length > 0));
+
+    const isCardExpanded = Boolean(comboUiState.showQuotes || comboUiState.expandedPalaces[item.palace]);
+    const pairQuotesHTML = (pair.quotes && pair.quotes.length && isCardExpanded) ? renderQuotesList(pair.quotes) : '';
+    const quoteToggleHTML = (hasQuotes && !comboUiState.showQuotes) ? `
+      <button type="button" class="sc-card-quote-btn" data-sc-card-quote="${item.palace}">
+        ${comboUiState.expandedPalaces[item.palace] ? '▲ Thu gọn cổ phú' : `📜 Xem cổ phú gốc (${(pair.quotes || []).length})`}
+      </button>
+    ` : '';
+
+    return `
+      <article class="sc-card ${isHighlight ? 'is-highlight' : ''} ${roleClass} ${polarityBorderClass}">
+        <div class="sc-card-head">
+          <div class="sc-card-title-group">
+            <h4 class="sc-palace-name">${palaceTitle}</h4>
+            ${roleBadgeHTML}
+          </div>
+          <span class="sc-polarity-pill ${pair.polarityClass}">${escapeHtml(pair.polarityLabel)}</span>
+        </div>
+
+        <div class="sc-star-strip">
+          <div class="sc-star-pair">
+            <span class="sc-star-badge is-son" title="Sơn Tinh">Sơn <strong>${item.son}</strong></span>
+            <span class="sc-star-sep">×</span>
+            <span class="sc-star-badge is-huong" title="Hướng Tinh">Hướng <strong>${item.huong}</strong></span>
+            <span class="sc-star-arrow">→</span>
+            <span class="sc-combo-code">Tổ hợp ${escapeHtml(pair.displayPair)}</span>
+          </div>
+          <span class="sc-star-badge is-van" title="Vận Tinh">Vận <strong>${item.van}</strong></span>
+        </div>
+
+        <div class="sc-star-names">${escapeHtml(sonShort)} · ${escapeHtml(huongShort)}</div>
+
+        <p class="sc-summary ${pair.isPending ? 'is-pending' : ''}">${escapeHtml(pair.summary)}</p>
+
+        ${pairQuotesHTML}
+        ${tripleHTML}
+        ${multisHTML}
+        ${quoteToggleHTML ? `<div class="sc-card-foot">${quoteToggleHTML}</div>` : ''}
+      </article>
+    `;
+  }
+
+  function renderSingleStarsTab(dataApi) {
+    const stars = Object.values(dataApi.SINGLE_STARS);
+    return `
+      <div class="sc-single-grid">
+        ${stars.map(s => `
+          <article class="sc-single-card">
+            <div class="sc-single-head">
+              <div class="sc-single-num-wrap">
+                <span class="sc-single-num">${s.number}</span>
+                <div>
+                  <h4 class="sc-single-name">${escapeHtml(s.name)}</h4>
+                  <span class="sc-single-alias">${escapeHtml(s.alias)}</span>
+                </div>
+              </div>
+              <div class="sc-single-tags">
+                <span class="sc-meta-tag">Cung ${escapeHtml(s.palace)}</span>
+                <span class="sc-meta-tag">${escapeHtml(s.element)}</span>
+              </div>
+            </div>
+            <p class="sc-single-colors"><strong>Màu sắc:</strong> ${escapeHtml(s.colors)}</p>
+            <p class="sc-single-rep"><strong>Chủ về:</strong> ${escapeHtml(s.represents.replace(/^Chủ về\s*/i, ''))}</p>
+            <div class="sc-single-outcomes">
+              <div class="sc-outcome is-good"><strong>Bố cục tốt:</strong> ${escapeHtml(s.good)}</div>
+              <div class="sc-outcome is-bad"><strong>Bố cục xấu:</strong> ${escapeHtml(s.bad)}</div>
+            </div>
+          </article>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  function renderStarCombinations(result) {
+    if (!starCombinationsSection || !window.HKPTStarCombinations || !result) return;
+    const dataApi = window.HKPTStarCombinations;
+    const analysis = dataApi.analyzeChart(result);
+    if (!analysis) return;
+
+    starCombinationsSection.classList.remove('hidden');
+
+    const counts = analysis.counts;
+    const filterOptions = [
+      { id: 'all', label: `Tất cả (${counts.total})` },
+      { id: 'toa-huong', label: `Tọa & Hướng (${analysis.highlights.length})` },
+      { id: 'cat', label: `Cát (${counts.cat})` },
+      { id: 'hung', label: `Hung (${counts.hung})` },
+      { id: 'mixed', label: `Đan xen (${counts.mixed})` }
+    ];
+    if (counts.pending > 0) {
+      filterOptions.push({ id: 'pending', label: `Đang cập nhật (${counts.pending})` });
+    }
+
+    let bodyHTML = '';
+
+    if (comboUiState.activeTab === 'singles') {
+      bodyHTML = renderSingleStarsTab(dataApi);
+    } else {
+      const activeFilter = comboUiState.filter;
+      const toolbarHTML = `
+        <div class="sc-toolbar">
+          <div class="sc-filter-pills" role="group" aria-label="Lọc tổ hợp theo tính chất">
+            ${filterOptions.map(opt => `
+              <button type="button" class="sc-pill ${activeFilter === opt.id ? 'active' : ''}" data-sc-filter="${opt.id}">
+                ${escapeHtml(opt.label)}
+              </button>
+            `).join('')}
+          </div>
+          <button type="button" class="sc-quotes-toggle ${comboUiState.showQuotes ? 'active' : ''}" data-sc-toggle-quotes="1" aria-pressed="${comboUiState.showQuotes ? 'true' : 'false'}">
+            📜 ${comboUiState.showQuotes ? 'Ẩn cổ phú' : 'Hiện cổ phú'}
+          </button>
+        </div>
+      `;
+
+      let contentHTML = '';
+      if (activeFilter === 'all') {
+        contentHTML = `
+          <div class="sc-group">
+            <div class="sc-group-label">Cung Trọng Tâm (Hướng &amp; Tọa)</div>
+            <div class="sc-highlight-grid">
+              ${analysis.highlights.map(renderStarComboCard).join('')}
+            </div>
+          </div>
+          <div class="sc-group">
+            <div class="sc-group-label">7 Cung Còn Lại Trên Tinh Bàn</div>
+            <div class="sc-cards-grid">
+              ${analysis.others.map(renderStarComboCard).join('')}
+            </div>
+          </div>
+        `;
+      } else if (activeFilter === 'toa-huong') {
+        contentHTML = `
+          <div class="sc-highlight-grid">
+            ${analysis.highlights.map(renderStarComboCard).join('')}
+          </div>
+        `;
+      } else {
+        const filtered = analysis.all.filter(item => item.pair.polarity === activeFilter);
+        contentHTML = filtered.length
+          ? `<div class="sc-cards-grid">${filtered.map(renderStarComboCard).join('')}</div>`
+          : `<div class="sc-empty-state">Không có cung nào thuộc nhóm này trong tinh bàn hiện tại.</div>`;
+      }
+
+      bodyHTML = `${toolbarHTML}${contentHTML}`;
+    }
+
+    const extraBadges = [];
+    if (counts.triples > 0) extraBadges.push(`✨ ${counts.triples} cung đắc Tam Tinh`);
+    if (counts.multis > 0) extraBadges.push(`⚡ ${counts.multis} kích hoạt Nhiều Sao`);
+
+    starCombinationsSection.innerHTML = `
+      <div class="sc-header">
+        <div class="sc-header-text">
+          <h2 class="sc-title">📜 Chú Giải Tổ Hợp Sao Sơn – Hướng</h2>
+          <p class="sc-subtitle">
+            Trích nguyên văn kết luận theo sách <em>Dương Công Phong Thủy Án Lệ</em> (9 cung tinh bàn Vận ${escapeHtml(result.van)})
+            ${extraBadges.length ? `<span class="sc-header-extra"> · ${escapeHtml(extraBadges.join(' · '))}</span>` : ''}
+          </p>
+        </div>
+        <div class="sc-tabs" role="tablist" aria-label="Chế độ xem chú giải sao">
+          <button type="button" role="tab" class="sc-tab-btn ${comboUiState.activeTab === 'palaces' ? 'active' : ''}" aria-selected="${comboUiState.activeTab === 'palaces' ? 'true' : 'false'}" data-sc-tab="palaces">
+            9 Cung Tinh Bàn
+          </button>
+          <button type="button" role="tab" class="sc-tab-btn ${comboUiState.activeTab === 'singles' ? 'active' : ''}" aria-selected="${comboUiState.activeTab === 'singles' ? 'true' : 'false'}" data-sc-tab="singles">
+            Cửu Tinh Đơn Lẻ (1–9)
+          </button>
+        </div>
+      </div>
+      <div class="sc-body">
+        ${bodyHTML}
+      </div>
+    `;
   }
 
   let cachedChartFile = null;
